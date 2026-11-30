@@ -1,14 +1,29 @@
-import { Controller, Post, UseInterceptors, UploadedFile, UseGuards, Delete, Param, Get, Res } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  UseInterceptors,
+  UploadedFile,
+  UseGuards,
+  Delete,
+  Param,
+  Get,
+  Res,
+} from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiConsumes, ApiBody, ApiTags, ApiParam, ApiResponse, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
-import { diskStorage } from 'multer';
+import {
+  ApiConsumes,
+  ApiBody,
+  ApiTags,
+  ApiParam,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
+import { memoryStorage } from 'multer';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { Roles } from './auth/roles.decorator';
 import { RolesGuard } from './auth/roles.guard';
 import { AppService } from './app.service';
 import { I18nContext, I18nService } from 'nestjs-i18n';
-import { join } from 'path';
-import * as fs from 'fs';
 
 @ApiBearerAuth()
 @ApiTags('Upload')
@@ -17,7 +32,7 @@ export class AppController {
   constructor(
     private readonly appService: AppService,
     private readonly i18n: I18nService,
-  ) { }
+  ) {}
 
   private get lang(): string {
     return I18nContext.current()?.lang || 'en';
@@ -31,7 +46,7 @@ export class AppController {
   @Get('images/:filename')
   async viewUploadedFile(
     @Param('filename') filename: string,
-    @Res() res: any
+    @Res() res: any,
   ) {
     const filePath = await this.appService.getFile(filename);
     return res.sendFile(filePath);
@@ -54,24 +69,14 @@ export class AppController {
   })
   @UseInterceptors(
     FileInterceptor('file', {
-      storage: diskStorage({
-        destination: (req, file, cb) => {
-          const uploadPath = join(process.cwd(), 'uploads', 'images');
-          if (!fs.existsSync(uploadPath)) {
-            fs.mkdirSync(uploadPath, { recursive: true });
-          }
-          cb(null, uploadPath);
-        },
-        filename: (req, file, cb) => {
-          cb(null, file.originalname);
-        },
-      }),
+      storage: memoryStorage(),
     }),
   )
   uploadImage(@UploadedFile() file: Express.Multer.File) {
+    const filename = file?.originalname ?? '';
     return {
       message: this.i18n.t('upload.UPLOAD_SUCCESS', { lang: this.lang }),
-      path: `/images/${file.filename}`,
+      path: `/images/${filename}`,
     };
   }
 
