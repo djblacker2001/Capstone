@@ -1,19 +1,4 @@
-import {
-  Controller,
-  Get,
-  Body,
-  Param,
-  Delete,
-  ParseIntPipe,
-  UseGuards,
-  Put,
-  UploadedFile,
-  UseInterceptors,
-  Req,
-  HttpCode,
-  HttpStatus,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { Controller, Get, Body, Param, Delete, ParseIntPipe, UseGuards, Put, UploadedFile, UseInterceptors, Req, HttpCode, HttpStatus, UnauthorizedException, } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { Roles } from '../auth/roles.decorator';
 import { RolesGuard } from '../auth/roles.guard';
@@ -21,12 +6,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import { extname } from 'path';
-import {
-  ApiBearerAuth,
-  ApiBody,
-  ApiConsumes,
-  ApiTags,
-} from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiTags, } from '@nestjs/swagger';
 import { UpdateUserDto } from './dto/update-users.dto';
 import { JwtService } from '@nestjs/jwt';
 
@@ -43,7 +23,7 @@ export class UsersController {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
-  ) {}
+  ) { }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')

@@ -1,23 +1,6 @@
-import {
-  Controller,
-  Post,
-  UseInterceptors,
-  UploadedFile,
-  UseGuards,
-  Delete,
-  Param,
-  Get,
-  Res,
-} from '@nestjs/common';
+import { Controller, Post, UseInterceptors, UploadedFile, UseGuards, Delete, Param, Get, Res, } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import {
-  ApiConsumes,
-  ApiBody,
-  ApiTags,
-  ApiParam,
-  ApiResponse,
-  ApiBearerAuth,
-} from '@nestjs/swagger';
+import { ApiConsumes, ApiBody, ApiTags, ApiParam, ApiResponse, ApiBearerAuth, } from '@nestjs/swagger';
 import { memoryStorage } from 'multer';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { Roles } from './auth/roles.decorator';
@@ -32,7 +15,7 @@ export class AppController {
   constructor(
     private readonly appService: AppService,
     private readonly i18n: I18nService,
-  ) {}
+  ) { }
 
   private get lang(): string {
     return I18nContext.current()?.lang || 'en';
