@@ -116,7 +116,7 @@ export class AuthService implements OnModuleInit {
     });
 
     if (isAdminRequest) {
-      const superAdminEmail = `${process.env.ENAIL_USER}`;
+      const superAdminEmail = `${process.env.EMAIL_USER}`;
       this.sendEmailToAdminForApproval(superAdminEmail, user).catch((err) =>
         console.error('Error sending Admin notification email:', err),
       );
@@ -176,7 +176,7 @@ export class AuthService implements OnModuleInit {
 
   async sendEmail(to: string, link: string) {
     await this.transporter.sendMail({
-      from: '"Expressway System" <your_email@gmail.com>',
+      from: `"Expressway System" <${process.env.EMAIL_USER}>`,
       to,
       subject: 'Confirm your Expressway account.',
       html: `
