@@ -104,6 +104,7 @@ export class AuthService implements OnModuleInit {
     const activeCode = crypto.randomBytes(32).toString('hex');
     const isAdminRequest = inputRole === 'admin';
     const roleId = isAdminRequest ? 1 : 2;
+
     const user = await this.usersService.create({
       Username: inputUsername,
       Email: inputEmail,
@@ -116,20 +117,25 @@ export class AuthService implements OnModuleInit {
     });
 
     if (isAdminRequest) {
-      const superAdminEmail = `${process.env.EMAIL_USER}`;
-      this.sendEmailToAdminForApproval(superAdminEmail, user).catch((err) =>
-        console.error('Error sending Admin notification email:', err),
-      );
+      const superAdminEmail = process.env.EMAIL_USER || 'hoangvu222001@gmail.com';
+      try {
+        await this.sendEmailToAdminForApproval(superAdminEmail, user);
+      } catch (err) {
+        console.error('Error sending Admin notification email:', err);
+      }
 
       return {
         success: true,
         message: this.i18n.t('auth.ADMIN_REG_SUCCESS', { lang: this.lang }),
       };
     } else {
-      const verifyLink = `${process.env.BACKEND_URL}/auth/verify?code=${activeCode}`;
-      this.sendEmail(user.Email, verifyLink).catch((err) =>
-        console.error('Error sending activation email to User.:', err),
-      );
+      const backendUrl = process.env.BACKEND_URL || 'https://expressway-delta.vercel.app';
+      const verifyLink = `${backendUrl}/auth/verify?code=${activeCode}`;
+      try {
+        await this.sendEmail(user.Email, verifyLink);
+      } catch (err) {
+        console.error('Error sending activation email to User:', err);
+      }
 
       return {
         success: true,
