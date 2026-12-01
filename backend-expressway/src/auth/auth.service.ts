@@ -39,9 +39,9 @@ export class AuthService implements OnModuleInit {
 
     this.transporter.verify((error) => {
       if (error) {
-        console.error('❌ SMTP Connection Error:', error.message);
+        console.error('SMTP Connection Error:', error.message);
       } else {
-        console.log('✅ SMTP Server is ready to send emails');
+        console.log('SMTP Server is ready to send emails');
       }
     });
   }
@@ -116,7 +116,7 @@ export class AuthService implements OnModuleInit {
     });
 
     if (isAdminRequest) {
-      const superAdminEmail = 'hoangvu222001@gmail.com';
+      const superAdminEmail = `${process.env.ENAIL_USER}`;
       this.sendEmailToAdminForApproval(superAdminEmail, user).catch((err) =>
         console.error('Error sending Admin notification email:', err),
       );
@@ -126,7 +126,7 @@ export class AuthService implements OnModuleInit {
         message: this.i18n.t('auth.ADMIN_REG_SUCCESS', { lang: this.lang }),
       };
     } else {
-      const verifyLink = `http://localhost:8080/auth/verify?code=${activeCode}`;
+      const verifyLink = `${process.env.BACKEND_URL}/auth/verify?code=${activeCode}`;
       this.sendEmail(user.Email, verifyLink).catch((err) =>
         console.error('Error sending activation email to User.:', err),
       );
@@ -257,7 +257,7 @@ export class AuthService implements OnModuleInit {
     user.ResetToken = resetToken;
     await this.usersService.save(user);
 
-    const resetLink = `http://localhost:8080/reset-password?token=${resetToken}`;
+    const resetLink = `${process.env.BACKEND_URL}/reset-password?token=${resetToken}`;
     await this.sendEmailForgotPassword(user.Email, resetLink);
     return {
       success: true,
@@ -286,7 +286,7 @@ export class AuthService implements OnModuleInit {
 
   async sendEmailForgotPassword(to: string, link: string) {
     await this.transporter.sendMail({
-      from: '"Expressway System" <hoangvu222001@gmail.com>',
+      from: `"Expressway System" <${process.env.EMAIL_USER}>`,
       to,
       subject: 'Reset password',
       html: `
@@ -301,7 +301,7 @@ export class AuthService implements OnModuleInit {
   }
 
   async sendEmailToAdminForApproval(adminEmail: string, newUser: any) {
-    const approvalLink = `http://localhost:8080/auth/approve-admin/${newUser.UserId}`;
+    const approvalLink = `${process.env.BACKEND_URL}/auth/approve-admin/${newUser.UserId}`;
     await this.transporter.sendMail({
       from: '"Expressway System" <hoangvu222001@gmail.com>',
       to: adminEmail,
