@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Capstone3-GIS-Simulator" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Mai Son - Quoc Lo 45 Expressway (~90 km/h)</name>
+    <time>2026-12-03T08:00:00Z</time>
+  </metadata>
+  <trk>
+    <name>Mai Son - Quoc Lo 45 (90 km/h)</name>
+    <trkseg>
+      <trkpt lat="20.187618" lon="105.954165"><time>2026-12-03T08:00:00Z</time></trkpt>
+      <trkpt lat="20.187398" lon="105.953265"><time>2026-12-03T08:00:04Z</time></trkpt>
+      <trkpt lat="20.186607" lon="105.951078"><time>2026-12-03T08:00:14Z</time></trkpt>
+      <trkpt lat="20.180207" lon="105.939443"><time>2026-12-03T08:01:10Z</time></trkpt>
+      <trkpt lat="20.179236" lon="105.936245"><time>2026-12-03T08:01:24Z</time></trkpt>
+      <trkpt lat="20.178765" lon="105.930977"><time>2026-12-03T08:01:46Z</time></trkpt>
+      <trkpt lat="20.180785" lon="105.917227"><time>2026-12-03T08:02:44Z</time></trkpt>
+      <trkpt lat="20.180750" lon="105.915293"><time>2026-12-03T08:02:52Z</time></trkpt>
+      <trkpt lat="20.180308" lon="105.913316"><time>2026-12-03T08:03:01Z</time></trkpt>
+      <trkpt lat="20.169554" lon="105.888604"><time>2026-12-03T08:04:55Z</time></trkpt>
+      <trkpt lat="20.168828" lon="105.885460"><time>2026-12-03T08:05:08Z</time></trkpt>
+      <trkpt lat="20.166225" lon="105.860670"><time>2026-12-03T08:06:52Z</time></trkpt>
+      <trkpt lat="20.165510" lon="105.858009"><time>2026-12-03T08:07:04Z</time></trkpt>
+      <trkpt lat="20.164321" lon="105.855735"><time>2026-12-03T08:07:15Z</time></trkpt>
+      <trkpt lat="20.163032" lon="105.854233"><time>2026-12-03T08:07:23Z</time></trkpt>
+      <trkpt lat="20.147373" lon="105.838923"><time>2026-12-03T08:09:17Z</time></trkpt>
+      <trkpt lat="20.104509" lon="105.813167"><time>2026-12-03T08:12:56Z</time></trkpt>
+      <trkpt lat="20.101124" lon="105.812094"><time>2026-12-03T08:13:12Z</time></trkpt>
+      <trkpt lat="20.097627" lon="105.811451"><time>2026-12-03T08:13:28Z</time></trkpt>
+      <trkpt lat="20.094222" lon="105.811311"><time>2026-12-03T08:13:43Z</time></trkpt>
+      <trkpt lat="20.075684" lon="105.812079"><time>2026-12-03T08:15:06Z</time></trkpt>
+      <trkpt lat="20.067803" lon="105.811360"><time>2026-12-03T08:15:41Z</time></trkpt>
+      <trkpt lat="20.062877" lon="105.810263"><time>2026-12-03T08:16:03Z</time></trkpt>
+      <trkpt lat="20.057667" lon="105.808471"><time>2026-12-03T08:16:27Z</time></trkpt>
+      <trkpt lat="20.049513" lon="105.804445"><time>2026-12-03T08:17:07Z</time></trkpt>
+      <trkpt lat="20.007526" lon="105.775022"><time>2026-12-03T08:20:51Z</time></trkpt>
+      <trkpt lat="20.003477" lon="105.773276"><time>2026-12-03T08:21:10Z</time></trkpt>
+      <trkpt lat="19.991104" lon="105.769285"><time>2026-12-03T08:22:08Z</time></trkpt>
+      <trkpt lat="19.987568" lon="105.768663"><time>2026-12-03T08:22:24Z</time></trkpt>
+      <trkpt lat="19.980004" lon="105.767452"><time>2026-12-03T08:22:58Z</time></trkpt>
+      <trkpt lat="19.953960" lon="105.753608"><time>2026-12-03T08:25:08Z</time></trkpt>
+      <trkpt lat="19.949072" lon="105.749145"><time>2026-12-03T08:25:37Z</time></trkpt>
+      <trkpt lat="19.946038" lon="105.747390"><time>2026-12-03T08:25:52Z</time></trkpt>
+      <trkpt lat="19.939969" lon="105.745267"><time>2026-12-03T08:26:20Z</time></trkpt>
+      <trkpt lat="19.930274" lon="105.739720"><time>2026-12-03T08:27:09Z</time></trkpt>
+      <trkpt lat="19.924958" lon="105.737879"><time>2026-12-03T08:27:34Z</time></trkpt>
+      <trkpt lat="19.904588" lon="105.734651"><time>2026-12-03T08:29:06Z</time></trkpt>
+      <trkpt lat="19.897234" lon="105.733979"><time>2026-12-03T08:29:39Z</time></trkpt>
+      <trkpt lat="19.893038" lon="105.732939"><time>2026-12-03T08:29:58Z</time></trkpt>
+      <trkpt lat="19.866103" lon="105.722756"><time>2026-12-03T08:32:05Z</time></trkpt>
+      <trkpt lat="19.861416" lon="105.719767"><time>2026-12-03T08:32:29Z</time></trkpt>
+      <trkpt lat="19.846704" lon="105.704731"><time>2026-12-03T08:34:17Z</time></trkpt>
+      <trkpt lat="19.842750" lon="105.701958"><time>2026-12-03T08:34:38Z</time></trkpt>
+      <trkpt lat="19.834232" lon="105.697127"><time>2026-12-03T08:35:21Z</time></trkpt>
+      <trkpt lat="19.827771" lon="105.695090"><time>2026-12-03T08:35:51Z</time></trkpt>
+      <trkpt lat="19.819252" lon="105.694158"><time>2026-12-03T08:36:30Z</time></trkpt>
+      <trkpt lat="19.779587" lon="105.686189"><time>2026-12-03T08:39:49Z</time></trkpt>
+      <trkpt lat="19.774796" lon="105.684434"><time>2026-12-03T08:40:12Z</time></trkpt>
+      <trkpt lat="19.769087" lon="105.681293"><time>2026-12-03T08:40:40Z</time></trkpt>
+      <trkpt lat="19.757069" lon="105.673027"><time>2026-12-03T08:41:44Z</time></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
